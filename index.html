@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#081827">
+  <meta name="description" content="云航专注飞机：把每次专注变成一段飞行。免费、无广告、离线可用。">
+  <title>云航 · 专注飞行</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root{--bg:#071522;--panel:#0d2030;--panel2:#10283a;--line:rgba(169,205,222,.14);--text:#edf7fb;--muted:#8fa8b8;--cyan:#59d5d0;--cyan2:#a2f2e9;--gold:#e9bd72;--red:#ff8f88;--shadow:0 18px 45px rgba(0,0,0,.22);--radius:22px}
+    *{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% -10%,rgba(30,104,121,.22),transparent 42%),radial-gradient(ellipse at -10% 35%,rgba(25,74,107,.18),transparent 38%),var(--bg);color:var(--text);font-family:Inter,"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;padding-bottom:calc(90px + env(safe-area-inset-bottom));}
+    button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+    .shell{width:min(100%,1040px);margin:0 auto;padding:18px 18px 30px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 2px 19px}.brand{display:flex;align-items:center;gap:11px}.brand-mark{width:40px;height:40px;border-radius:14px;background:linear-gradient(145deg,#70e4d8,#1d8a9a);display:grid;place-items:center;box-shadow:0 8px 24px #0a777b44;color:#06202a;font-size:21px}.brand-name{font-weight:800;letter-spacing:.12em;font-size:14px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:.2em;margin-top:3px}.top-actions{display:flex;align-items:center;gap:9px}.icon-btn{border:1px solid var(--line);background:#102333;color:var(--text);border-radius:13px;min-width:40px;height:40px;padding:0 12px}.install-btn{border:1px solid rgba(89,213,208,.34);background:rgba(89,213,208,.1);color:var(--cyan2);border-radius:13px;height:40px;padding:0 13px;font-size:12px;font-weight:700;display:none}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--cyan);font-weight:800;text-transform:uppercase}.page{display:none;animation:fade .24s ease}.page.active{display:block}@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+    .page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:10px 0 20px}.page-head h1{font-size:clamp(26px,6vw,36px);letter-spacing:-.04em;margin:7px 0 0}.page-head p{color:var(--muted);font-size:12px;margin:7px 0 0}.date-chip{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:8px 11px;border-radius:12px;white-space:nowrap}
+    .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:16px;align-items:start}.card{background:linear-gradient(145deg,rgba(17,42,59,.96),rgba(10,29,44,.96));border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow)}.card-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.card-title h2{font-size:15px;margin:0;letter-spacing:.01em}.small-muted{color:var(--muted);font-size:11px}.tag{font-size:10px;font-weight:800;letter-spacing:.08em;border-radius:100px;padding:6px 9px;background:rgba(89,213,208,.1);color:var(--cyan2);border:1px solid rgba(89,213,208,.18)}
+    .duration-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.duration-btn{background:#0a1b29;border:1px solid var(--line);color:#b7cbd5;border-radius:13px;padding:11px 8px;font-size:14px;font-weight:750;transition:.18s}.duration-btn span{display:block;font-size:9px;color:#708b9b;font-weight:500;margin-top:3px}.duration-btn.selected{background:rgba(89,213,208,.14);border-color:rgba(89,213,208,.65);color:var(--cyan2);box-shadow:inset 0 0 0 1px rgba(89,213,208,.1)}
+    .custom-row{display:flex;align-items:center;gap:9px;margin:11px 0 19px}.custom-row label{font-size:11px;color:var(--muted);white-space:nowrap}.custom-input{width:86px;background:#081a28;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:9px 10px}.field-label{display:block;color:var(--muted);font-size:11px;margin:14px 0 7px}.airport-row{display:grid;grid-template-columns:1fr 40px 1fr;gap:9px;align-items:end}.field{min-width:0}.field select{width:100%;height:45px;color:var(--text);background:#081a28;border:1px solid var(--line);border-radius:12px;padding:0 10px;appearance:none}.swap-btn{height:45px;border:1px solid var(--line);background:#102b3d;color:var(--cyan);border-radius:12px;font-size:18px}.route-line{display:flex;align-items:center;gap:10px;margin:14px 1px 4px;color:var(--muted);font-size:10px}.route-line .line{height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--cyan),transparent);position:relative}.route-line .line:after{content:'✈';position:absolute;left:50%;top:-10px;transform:translateX(-50%);color:var(--cyan);font-size:15px}
+    .seat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seat-btn{border:1px solid var(--line);background:#091b29;border-radius:12px;color:#aec2cc;padding:10px 5px;font-size:11px}.seat-btn b{display:block;color:#eaf6fa;font-size:12px;margin-bottom:3px}.seat-btn.selected{border-color:rgba(233,189,114,.6);background:rgba(233,189,114,.09);color:#f5dba9}.seat-btn.selected b{color:#f5dba9}.main-cta{width:100%;border:0;border-radius:14px;background:linear-gradient(105deg,#70e3d7,#4ab5c4);color:#07202a;font-weight:850;padding:15px;margin-top:20px;box-shadow:0 9px 25px rgba(50,188,190,.16);letter-spacing:.02em}.main-cta:active{transform:translateY(1px)}.cta-sub{font-size:10px;color:#31575f;text-align:center;margin-top:8px}
+    .map-card{padding:0;overflow:hidden}.map-top{padding:18px 18px 0;display:flex;align-items:center;justify-content:space-between}.map-wrap{position:relative;padding:0 8px}.map-svg{width:100%;height:auto;display:block}.map-label{font-size:9px;letter-spacing:.14em;fill:#799aaa}.map-bottom{display:flex;align-items:center;justify-content:space-between;padding:12px 18px 16px;border-top:1px solid var(--line)}.airport-info{display:flex;flex-direction:column;gap:3px}.airport-info strong{font-size:19px;letter-spacing:.04em}.airport-info span{font-size:10px;color:var(--muted)}.map-arrow{color:var(--cyan);font-size:20px}
+    .stats-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}.stat{background:rgba(14,35,51,.75);border:1px solid var(--line);border-radius:15px;padding:12px}.stat strong{font-size:20px;display:block;letter-spacing:-.04em}.stat span{font-size:10px;color:var(--muted);display:block;margin-top:4px}
+    .favorite-section{margin-top:16px}.favorite-list{display:flex;gap:8px;flex-wrap:wrap}.favorite-chip{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:11px;background:#091b29;border:1px solid var(--line);color:#c5d8e0;font-size:11px}.favorite-chip button{border:0;color:var(--cyan);background:none;padding:0;font-size:13px}
+    .flight-panel{overflow:hidden}.flight-hero{background:linear-gradient(135deg,#103247,#0b1c2b);border:1px solid rgba(89,213,208,.18);border-radius:20px;padding:17px;margin-bottom:14px}.flight-hero-top{display:flex;align-items:center;justify-content:space-between}.flight-no{font-size:12px;letter-spacing:.16em;color:var(--cyan2);font-weight:800}.flight-state{font-size:10px;border-radius:99px;padding:6px 9px;background:rgba(89,213,208,.1);color:var(--cyan2)}.flight-route{display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;gap:8px;margin:21px 0 10px}.route-end strong{display:block;font-size:clamp(28px,7vw,38px);letter-spacing:-.05em}.route-end span{font-size:10px;color:var(--muted)}.route-end:last-child{text-align:right}.route-middle{text-align:center;color:var(--muted);font-size:10px}.route-middle div{height:1px;background:linear-gradient(90deg,var(--cyan),rgba(89,213,208,.18));position:relative;margin:0 0 9px}.route-middle div:after{content:'✈';position:absolute;right:35%;top:-10px;font-size:17px;color:var(--cyan)}
+    .timer-wrap{text-align:center;padding:16px 4px 8px}.timer-caption{color:var(--muted);font-size:10px;letter-spacing:.18em}.timer{font-size:clamp(47px,13vw,72px);font-weight:800;letter-spacing:-.06em;font-variant-numeric:tabular-nums;line-height:1.2;margin:8px 0;color:#f2fbfd}.progress-track{height:5px;border-radius:99px;background:#183344;overflow:hidden;margin:12px 5px 7px}.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),#b7efc7);border-radius:99px;transition:width .5s}.progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}.flight-actions{display:flex;gap:9px;margin-top:14px}.action-btn{flex:1;border:1px solid var(--line);background:#112b3b;color:#d3e4e9;border-radius:12px;padding:12px 10px;font-size:12px;font-weight:750}.action-btn.primary{background:rgba(89,213,208,.14);border-color:rgba(89,213,208,.42);color:var(--cyan2)}.action-btn.danger{color:#ffaaa3;border-color:rgba(255,143,136,.25)}.empty-state{text-align:center;padding:50px 20px}.empty-icon{font-size:42px;margin-bottom:12px}.empty-state h2{margin:0 0 8px;font-size:19px}.empty-state p{color:var(--muted);font-size:12px;line-height:1.7;max-width:300px;margin:0 auto 18px}.pass-card{background:#e9f2ee;color:#18313b;border-radius:18px;padding:16px;margin-top:15px;position:relative;overflow:hidden}.pass-card:after{content:'';position:absolute;right:-28px;top:-30px;width:115px;height:115px;border:1px solid #aac7c4;border-radius:50%;box-shadow:0 0 0 12px #e9f2ee,0 0 0 13px #aac7c4,0 0 0 25px #e9f2ee,0 0 0 26px #aac7c4;opacity:.5}.pass-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed #aac0bb;padding-bottom:11px}.pass-head b{font-size:11px;letter-spacing:.16em}.pass-head span{font-size:9px;color:#617b7d}.pass-route{display:flex;justify-content:space-between;align-items:center;padding:17px 0 12px}.pass-route strong{font-size:29px;letter-spacing:-.05em}.pass-route small{display:block;color:#607a7b;font-size:9px;margin-top:4px}.pass-route .plane{font-size:21px;color:#2c9b9c}.pass-details{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;border-top:1px solid #d0dfda;padding-top:12px}.pass-details span{font-size:8px;color:#688184;display:block}.pass-details b{font-size:12px;color:#233f49;display:block;margin-top:3px}
+    .history-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:15px}.history-summary .stat{padding:15px}.history-summary strong{font-size:23px}.history-list{display:flex;flex-direction:column;gap:9px}.history-item{display:flex;align-items:center;gap:12px;background:#0a1c2a;border:1px solid var(--line);border-radius:14px;padding:12px}.history-icon{height:39px;width:39px;border-radius:12px;background:rgba(89,213,208,.11);display:grid;place-items:center;font-size:18px}.history-main{flex:1;min-width:0}.history-main strong{display:block;font-size:12px}.history-main span{display:block;color:var(--muted);font-size:10px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history-time{text-align:right}.history-time strong{font-size:13px;display:block}.history-time span{font-size:9px;color:var(--muted)}.week-chart{display:flex;align-items:flex-end;gap:10px;height:112px;padding:12px 3px 0}.day-col{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}.bar-bg{height:75px;width:min(100%,25px);display:flex;align-items:flex-end;background:#122b3b;border-radius:7px;overflow:hidden}.bar-fill{width:100%;background:linear-gradient(180deg,#7ce2d7,#287e94);border-radius:7px;min-height:0}.day-col span{font-size:9px;color:var(--muted)}
+    .setting-list{display:flex;flex-direction:column}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 0;border-bottom:1px solid var(--line)}.setting-row:last-child{border-bottom:0}.setting-info strong{display:block;font-size:12px}.setting-info span{display:block;font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5}.switch{appearance:none;width:42px;height:24px;border-radius:99px;background:#294252;position:relative;flex:none;transition:.2s}.switch:checked{background:#39aeb1}.switch:after{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:#e8f7f5;left:3px;top:3px;transition:.2s}.switch:checked:after{left:21px}.secondary-btn{border:1px solid var(--line);background:#0b1f2d;border-radius:11px;color:#c6d9e0;padding:9px 12px;font-size:11px}.settings-note{font-size:10px;line-height:1.7;color:var(--muted);background:#0a1c2a;border-radius:13px;padding:13px;margin-top:14px}
+    .bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:rgba(5,17,27,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center}.nav-inner{width:min(100%,620px);display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.nav-btn{border:0;background:transparent;color:#668394;border-radius:12px;padding:8px 3px 6px;font-size:9px;display:flex;flex-direction:column;align-items:center;gap:4px}.nav-btn .nav-icon{font-size:18px;line-height:1.1}.nav-btn.active{color:var(--cyan2);background:rgba(89,213,208,.09)}
+    .toast{position:fixed;z-index:50;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#e3f4f0;color:#0c2b35;border-radius:99px;padding:11px 16px;font-size:12px;font-weight:700;box-shadow:var(--shadow);transition:.25s;max-width:90%;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}.modal-backdrop{position:fixed;inset:0;z-index:60;background:#020a10bb;display:none;align-items:center;justify-content:center;padding:20px}.modal-backdrop.show{display:flex}.modal{width:min(100%,380px);background:#10283a;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}.modal h3{margin:0 0 9px}.modal p{font-size:12px;color:var(--muted);line-height:1.7}.modal-actions{display:flex;gap:9px;margin-top:18px}.modal-actions button{flex:1}
+    .hidden{display:none!important}.footer-note{text-align:center;color:#4e6a7a;font-size:9px;margin:23px 0 4px;letter-spacing:.04em}
+    @media(max-width:730px){.shell{padding:13px 13px 25px}.grid{grid-template-columns:1fr}.booking-card{order:0}.map-side{order:1}.card{padding:16px}.map-card{padding:0}.page-head{margin:7px 0 15px}.date-chip{display:none}.stats-strip{margin-top:11px}.map-svg{max-height:230px}.history-summary{gap:7px}.history-summary .stat{padding:12px 9px}.history-summary strong{font-size:20px}}
+    @media(min-width:731px){.booking-card{grid-column:1;grid-row:1}.map-side{grid-column:2;grid-row:1}.map-side .stats-strip{grid-template-columns:1fr;gap:8px}.map-side .stat{display:flex;align-items:center;justify-content:space-between}.map-side .stat strong{font-size:18px}.map-side .stat span{margin:0}.map-card .map-svg{max-height:260px}}
+    @media(max-width:370px){.duration-btn{padding:10px 3px;font-size:12px}.airport-row{grid-template-columns:1fr 34px 1fr;gap:6px}.field select{font-size:12px;padding:0 7px}.seat-btn{font-size:10px}.seat-btn b{font-size:11px}.shell{padding-left:10px;padding-right:10px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">✈</div><div><div class="brand-name">YUNHANG <span style="color:var(--cyan)">/</span> 云航</div><div class="brand-sub">FOCUS FLIGHT · 专注飞行</div></div></div>
+    <div class="top-actions"><button id="installBtn" class="install-btn">＋ 安装应用</button><button class="icon-btn" id="quickSound" title="提示音">♫</button></div>
+  </header>
+
+  <main>
+    <section class="page active" id="page-home">
+      <div class="page-head"><div><div class="eyebrow">YOUR NEXT JOURNEY</div><h1>准备好起飞了吗？</h1><p>选一段时间，把注意力交给这趟航班。</p></div><div class="date-chip" id="todayLabel"></div></div>
+      <div class="grid">
+        <div class="card booking-card">
+          <div class="card-title"><h2>预订专注航班</h2><span class="tag">无需登录</span></div>
+          <div class="eyebrow" style="margin-bottom:10px">01 / FLIGHT TIME</div>
+          <div class="duration-grid" id="durationGrid">
+            <button class="duration-btn" data-min="15">15 分钟<span>短途飞行</span></button>
+            <button class="duration-btn selected" data-min="25">25 分钟<span>专注经典</span></button>
+            <button class="duration-btn" data-min="30">30 分钟<span>稳定巡航</span></button>
+            <button class="duration-btn" data-min="45">45 分钟<span>中程航线</span></button>
+            <button class="duration-btn" data-min="60">60 分钟<span>深度专注</span></button>
+            <button class="duration-btn" data-min="90">90 分钟<span>长途飞行</span></button>
+          </div>
+          <div class="custom-row"><label for="customMinutes">自定义时长</label><input class="custom-input" id="customMinutes" type="number" min="5" max="180" inputmode="numeric" placeholder="5–180"><span class="small-muted">分钟（最多 180）</span></div>
+          <div class="eyebrow">02 / ROUTE</div>
+          <div class="airport-row">
+            <div class="field"><label class="field-label" for="originSelect">出发机场</label><select id="originSelect"></select></div>
+            <button class="swap-btn" id="swapRoute" aria-label="交换出发和到达机场">⇄</button>
+            <div class="field"><label class="field-label" for="destSelect">到达机场</label><select id="destSelect"></select></div>
+          </div>
+          <div class="route-line"><span>出发</span><div class="line"></div><span>抵达</span></div>
+          <div class="eyebrow" style="margin:17px 0 10px">03 / CABIN CLASS</div>
+          <div class="seat-grid" id="seatGrid">
+            <button class="seat-btn selected" data-seat="经济舱"><b>经济舱</b>舒适出发</button>
+            <button class="seat-btn" data-seat="商务舱"><b>商务舱</b>安静巡航</button>
+            <button class="seat-btn" data-seat="头等舱"><b>头等舱</b>专注优先</button>
+          </div>
+          <button class="main-cta" id="startFlight">确认登机 · 开始专注　✈</button>
+          <div class="cta-sub">专注结束前不会打断你 · 记录只保存在本机</div>
+        </div>
+        <div class="map-side">
+          <div class="card map-card">
+            <div class="map-top"><div><div class="eyebrow">ROUTE PREVIEW</div><div style="font-size:13px;font-weight:750;margin-top:5px">本次航线预览</div></div><span class="tag">SIMULATED</span></div>
+            <div class="map-wrap" id="previewMap"></div>
+            <div class="map-bottom"><div class="airport-info"><strong id="previewFrom">东京</strong><span id="previewFromSub">HND · 日本</span></div><div class="map-arrow">→</div><div class="airport-info" style="text-align:right"><strong id="previewTo">首尔</strong><span id="previewToSub">ICN · 韩国</span></div></div>
+          </div>
+          <div class="stats-strip">
+            <div class="stat"><strong id="todayMinutes">0<span style="font-size:11px"> 分钟</span></strong><span>今日专注</span></div>
+            <div class="stat"><strong id="totalFlights">0</strong><span>累计航班</span></div>
+            <div class="stat"><strong id="totalMiles">0</strong><span>累计飞行里程</span></div>
+          </div>
+          <div class="card favorite-section"><div class="card-title"><h2>收藏航线</h2><span class="small-muted">点击快速选择</span></div><div class="favorite-list" id="favoriteList"><span class="small-muted">暂时没有收藏，点航线旁的 ♡ 收藏。</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-flight">
+      <div class="page-head"><div><div class="eyebrow">IN THE AIR</div><h1>我的航班</h1><p>计时按真实经过时间计算，切换应用也不会重置。</p></div><span class="tag">LOCAL TIMER</span></div>
+      <div id="flightContent"></div>
+    </section>
+
+    <section class="page" id="page-history">
+      <div class="page-head"><div><div class="eyebrow">FLIGHT LOG</div><h1>飞行记录</h1><p>每一次完整落地，都是一次进步。</p></div></div>
+      <div class="history-summary">
+        <div class="stat"><strong id="historySessions">0</strong><span>完成航班</span></div>
+        <div class="stat"><strong id="historyHours">0h</strong><span>专注时长</span></div>
+        <div class="stat"><strong id="historyStreak">0</strong><span>连续专注天数</span></div>
+      </div>
+      <div class="card" style="margin-bottom:14px"><div class="card-title"><h2>近 7 天专注时长</h2><span class="small-muted">分钟</span></div><div class="week-chart" id="weekChart"></div></div>
+      <div class="card"><div class="card-title"><h2>最近航班</h2><span class="small-muted" id="historyCount">0 条记录</span></div><div class="history-list" id="historyList"></div></div>
+    </section>
+
+    <section class="page" id="page-settings">
+      <div class="page-head"><div><div class="eyebrow">PREFERENCES</div><h1>设置</h1><p>按自己的节奏，让专注更舒服。</p></div></div>
+      <div class="card"><div class="card-title"><h2>专注体验</h2><span class="tag">仅本机生效</span></div>
+        <div class="setting-list">
+          <div class="setting-row"><div class="setting-info"><strong>落地提示音</strong><span>航班结束时播放提示音。</span></div><input class="switch" id="soundToggle" type="checkbox" checked></div>
+          <div class="setting-row"><div class="setting-info"><strong>完成通知</strong><span>允许浏览器在航班完成时发送通知（需要授权）。</span></div><input class="switch" id="notifyToggle" type="checkbox"></div>
+          <div class="setting-row"><div class="setting-info"><strong>保持屏幕常亮</strong><span>专注时尽量阻止屏幕自动熄灭；会增加耗电。</span></div><input class="switch" id="wakeToggle" type="checkbox"></div>
+        </div>
+        <div class="settings-note">提示：手机锁屏或切换到其他应用后，计时会按照系统时间继续计算。为了避免系统限制，建议把本应用加入一加手机的后台允许/自启动名单。若浏览器被系统彻底清理，重新打开仍会根据保存的结束时间补算进度。</div>
+      </div>
+      <div class="card" style="margin-top:14px"><div class="card-title"><h2>数据管理</h2></div><div class="setting-row"><div class="setting-info"><strong>导出飞行记录</strong><span>下载一份 JSON 备份，可用于迁移到其他设备。</span></div><button class="secondary-btn" id="exportData">导出备份</button></div><div class="setting-row"><div class="setting-info"><strong>清空全部数据</strong><span>删除本机的航班记录、收藏和当前计时。</span></div><button class="secondary-btn" id="clearData" style="color:#ffaaa3">清空数据</button></div></div>
+      <div class="footer-note">云航 FOCUS FLIGHT · V1.0.0 · 免费 / 无广告 / 无账号 / 离线可用</div>
+    </section>
+  </main>
+</div>
+
+<nav class="bottom-nav"><div class="nav-inner">
+  <button class="nav-btn active" data-page="home"><span class="nav-icon">✈</span>预订航班</button>
+  <button class="nav-btn" data-page="flight"><span class="nav-icon">◉</span>飞行中</button>
+  <button class="nav-btn" data-page="history"><span class="nav-icon">▤</span>飞行记录</button>
+  <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span>设置</button>
+</div></nav>
+<div id="toast" class="toast"></div>
+<div id="modalBackdrop" class="modal-backdrop"><div class="modal"><h3 id="modalTitle">确认</h3><p id="modalText"></p><div class="modal-actions"><button class="action-btn" id="modalCancel">取消</button><button class="action-btn primary" id="modalConfirm">确定</button></div></div></div>
+<script>
+(() => {
+  'use strict';
+  const $ = (s, root=document) => root.querySelector(s);
+  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+  const STORAGE_KEY = 'yunhang-focus-v1';
+  const airports = [
+    {code:'HND',name:'东京羽田',city:'东京',country:'日本',lat:35.5494,lon:139.7798},
+    {code:'NRT',name:'东京成田',city:'东京',country:'日本',lat:35.7720,lon:140.3929},
+    {code:'ICN',name:'仁川国际',city:'首尔',country:'韩国',lat:37.4602,lon:126.4407},
+    {code:'CJU',name:'济州国际',city:'济州',country:'韩国',lat:33.5113,lon:126.4930},
+    {code:'PEK',name:'北京首都',city:'北京',country:'中国',lat:40.0799,lon:116.6031},
+    {code:'PVG',name:'上海浦东',city:'上海',country:'中国',lat:31.1443,lon:121.8083},
+    {code:'CAN',name:'广州白云',city:'广州',country:'中国',lat:23.3924,lon:113.2988},
+    {code:'SZX',name:'深圳宝安',city:'深圳',country:'中国',lat:22.6393,lon:113.8107},
+    {code:'HKG',name:'香港国际',city:'香港',country:'中国香港',lat:22.3080,lon:113.9185},
+    {code:'SIN',name:'樟宜机场',city:'新加坡',country:'新加坡',lat:1.3644,lon:103.9915},
+    {code:'BKK',name:'素万那普',city:'曼谷',country:'泰国',lat:13.6900,lon:100.7501},
+    {code:'KUL',name:'吉隆坡国际',city:'吉隆坡',country:'马来西亚',lat:2.7456,lon:101.7099},
+    {code:'DXB',name:'迪拜国际',city:'迪拜',country:'阿联酋',lat:25.2532,lon:55.3657},
+    {code:'LHR',name:'希思罗机场',city:'伦敦',country:'英国',lat:51.4700,lon:-0.4543},
+    {code:'CDG',name:'戴高乐机场',city:'巴黎',country:'法国',lat:49.0097,lon:2.5479},
+    {code:'FRA',name:'法兰克福机场',city:'法兰克福',country:'德国',lat:50.0379,lon:8.5622},
+    {code:'JFK',name:'肯尼迪机场',city:'纽约',country:'美国',lat:40.6413,lon:-73.7781},
+    {code:'LAX',name:'洛杉矶国际',city:'洛杉矶',country:'美国',lat:33.9416,lon:-118.4085},
+    {code:'SYD',name:'悉尼机场',city:'悉尼',country:'澳大利亚',lat:-33.9399,lon:151.1753}
+  ];
+  const defaultState = {sessions:[],favorites:[],active:null,lastLanding:null,settings:{sound:true,notify:false,wake:false}};
+  function loadState(){try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return structuredClone(defaultState);const parsed=JSON.parse(raw);return {...structuredClone(defaultState),...parsed,settings:{...defaultState.settings,...(parsed.settings||{})}}}catch(e){return structuredClone(defaultState)}}
+  let state=loadState(), selectedMinutes=25, selectedSeat='经济舱', timerInterval=null, wakeLock=null, deferredInstall=null, toastTimer=null, modalAction=null;
+  const airport = code => airports.find(a=>a.code===code)||airports[0];
+  const kmBetween = (a,b) => {const rad=x=>x*Math.PI/180;const dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon);const v=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;return Math.round(6371*2*Math.atan2(Math.sqrt(v),Math.sqrt(1-v)))};
+  const milesFor = km => Math.round(km*0.621371);
+  const fmt = n => Math.round(n).toLocaleString('zh-CN');
+  const pad = n => String(n).padStart(2,'0');
+  const timeText = ms => {const s=Math.max(0,Math.ceil(ms/1000));return `${pad(Math.floor(s/3600))}:${pad(Math.floor((s%3600)/60))}:${pad(s%60)}`};
+  const dateText = ts => new Date(ts).toLocaleDateString('zh-CN',{month:'2-digit',day:'2-digit'});
+  function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(e){showToast('本机存储空间不足，记录可能无法保存')}}
+  function showToast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
+  function showModal(title,body,confirmText,fn){$('#modalTitle').textContent=title;$('#modalText').textContent=body;$('#modalConfirm').textContent=confirmText||'确定';modalAction=fn;$('#modalBackdrop').classList.add('show')}
+  function closeModal(){ $('#modalBackdrop').classList.remove('show');modalAction=null }
+  $('#modalCancel').addEventListener('click',closeModal);$('#modalConfirm').addEventListener('click',()=>{const fn=modalAction;closeModal();if(fn)fn()});
+  function initAirportSelects(){const opts=airports.map(a=>`<option value="${a.code}">${a.city} · ${a.code} — ${a.name}</option>`).join('');$('#originSelect').innerHTML=opts;$('#destSelect').innerHTML=opts;$('#originSelect').value='HND';$('#destSelect').value='ICN'}
+  function project(a){return {x:(a.lon+180)/360*1000,y:(90-a.lat)/180*500}}
+  function bezierPoint(p0,p1,p2,t){const mt=1-t;return {x:mt*mt*p0.x+2*mt*t*p1.x+t*t*p2.x,y:mt*mt*p0.y+2*mt*t*p1.y+t*t*p2.y}}
+  function mapMarkup(fromCode,toCode,progress=0){const a=airport(fromCode),b=airport(toCode),p0=project(a),p2=project(b);let x2=p2.x;if(x2-p0.x>500)x2-=1000;if(x2-p0.x< -500)x2+=1000;const midX=(p0.x+x2)/2,midY=(p0.y+p2.y)/2;const p1={x:midX,y:Math.max(40,midY-Math.min(130,Math.abs(x2-p0.x)*.13+25))};const end={x:x2,y:p2.y};const point=bezierPoint(p0,p1,end,Math.max(0,Math.min(1,progress)));const pointX=((point.x%1000)+1000)%1000;const curve=`M ${p0.x.toFixed(1)} ${p0.y.toFixed(1)} Q ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} ${end.x.toFixed(1)} ${end.y.toFixed(1)}`;
+    const routeStroke=`<path d="${curve}" fill="none" stroke="#4e8291" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 12" opacity=".9"/><path d="${curve}" fill="none" stroke="url(#flightGrad)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${Math.max(1,progress*900)} 1200" opacity=".95"/>`;
+    const wrapShift=x2<0?1000:(x2>1000?-1000:0);
+    const routeStrokes=routeStroke+(wrapShift?`<g transform="translate(${wrapShift} 0)">${routeStroke}</g>`:'');
+    const continents=`<g fill="#17384b" stroke="#22495b" stroke-width="2" opacity=".82"><path d="M70 112 L110 78 175 65 220 82 250 111 235 147 203 163 190 205 160 221 134 195 102 181 88 146Z"/><path d="M220 238 L260 250 282 286 270 335 246 391 222 373 210 327 191 286Z"/><path d="M405 107 L448 83 508 80 541 98 587 91 630 113 675 103 729 119 775 145 798 170 770 192 722 183 699 210 657 203 638 230 595 226 570 198 533 205 509 181 474 191 442 165 410 157Z"/><path d="M490 213 L532 224 552 259 541 309 517 356 485 331 471 284Z"/><path d="M730 270 L770 248 825 254 866 280 853 313 810 321 778 303 745 315Z"/><path d="M843 351 L875 340 911 351 900 377 863 383Z"/></g><g fill="#668b9c" opacity=".16"><path d="M0 0H1000V500H0Z" fill="none"/></g>`;
+    return `<svg class="map-svg" viewBox="0 0 1000 500" role="img" aria-label="${a.city}至${b.city}飞行航线"><defs><linearGradient id="flightGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4fbdc5"/><stop offset="1" stop-color="#a3f0d7"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="1000" height="500" fill="#091c2b"/>${Array.from({length:9},(_,i)=>`<path d="M0 ${i*62.5}H1000" stroke="#254456" stroke-width="1" opacity=".35"/>`).join('')}${Array.from({length:11},(_,i)=>`<path d="M${i*100} 0V500" stroke="#254456" stroke-width="1" opacity=".25"/>`).join('')}${continents}${routeStrokes}<circle cx="${p0.x}" cy="${p0.y}" r="7" fill="#8cf0df" filter="url(#glow)"/><circle cx="${p0.x}" cy="${p0.y}" r="3.5" fill="#eafffa"/><circle cx="${((p2.x%1000)+1000)%1000}" cy="${p2.y}" r="6" fill="#e8bd72"/><circle cx="${((p2.x%1000)+1000)%1000}" cy="${p2.y}" r="2.8" fill="#fff1d8"/><g transform="translate(${pointX.toFixed(1)} ${point.y.toFixed(1)}) rotate(${Math.atan2(2*(1-progress)*(p1.y-p0.y)+2*progress*(end.y-p1.y),2*(1-progress)*(p1.x-p0.x)+2*progress*(end.x-p1.x))*180/Math.PI})" filter="url(#glow)"><text text-anchor="middle" dominant-baseline="central" font-size="31" fill="#e6fff9">✈</text></g><text x="24" y="34" class="map-label">NORTH ATLANTIC · PACIFIC · ASIA</text></svg>`;
+  }
+  function updatePreview(){const from=$('#originSelect').value,to=$('#destSelect').value;const a=airport(from),b=airport(to);$('#previewMap').innerHTML=mapMarkup(from,to,0);$('#previewFrom').textContent=a.city;$('#previewFromSub').textContent=`${a.code} · ${a.country}`;$('#previewTo').textContent=b.city;$('#previewToSub').textContent=`${b.code} · ${b.country}`;}
+  function setDuration(min){selectedMinutes=min;$$('.duration-btn').forEach(b=>b.classList.toggle('selected',Number(b.dataset.min)===min));$('#customMinutes').value=''}
+  $$('#durationGrid button').forEach(b=>b.addEventListener('click',()=>setDuration(Number(b.dataset.min))));
+  $('#customMinutes').addEventListener('input',()=>{const raw=$('#customMinutes').value;$$('.duration-btn').forEach(b=>b.classList.remove('selected'));if(raw.trim()===''){selectedMinutes=25;return}const n=Number(raw);if(Number.isFinite(n)&&n>=5&&n<=180)selectedMinutes=Math.floor(n)});
+  $$('#seatGrid button').forEach(b=>b.addEventListener('click',()=>{selectedSeat=b.dataset.seat;$$('#seatGrid button').forEach(x=>x.classList.toggle('selected',x===b))}));
+  $('#originSelect').addEventListener('change',updatePreview);$('#destSelect').addEventListener('change',updatePreview);
+  $('#swapRoute').addEventListener('click',()=>{const x=$('#originSelect').value;$('#originSelect').value=$('#destSelect').value;$('#destSelect').value=x;updatePreview()});
+  function goPage(page){$$('.page').forEach(p=>p.classList.toggle('active',p.id===`page-${page}`));$$('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='flight')renderFlight();if(page==='history')renderHistory();if(page==='home')renderHomeStats();window.scrollTo({top:0,behavior:'smooth'})}
+  $$('.nav-btn').forEach(b=>b.addEventListener('click',()=>goPage(b.dataset.page)));
+  function newFlight(){if(state.active){showToast('当前已有一趟航班，请先完成或结束');goPage('flight');return}let minutes=selectedMinutes;const c=Number($('#customMinutes').value);if($('#customMinutes').value.trim()){if(!Number.isFinite(c)||c<5||c>180){showToast('自定义时长须为 5–180 分钟');return}minutes=Math.floor(c)}if(!minutes||minutes<5||minutes>180){showToast('请选择 5–180 分钟');return}const a=airport($('#originSelect').value),b=airport($('#destSelect').value);if(a.code===b.code){showToast('出发和到达机场不能相同');return}const now=Date.now(),km=kmBetween(a,b);const flightNo=`YH${String(100+Math.floor(Math.random()*899))}`;const active={id:`f${now}`,origin:a.code,dest:b.code,durationMin:minutes,seat:selectedSeat,flightNo,seatNo:`${Math.floor(Math.random()*28)+1}${['A','C','D','F'][Math.floor(Math.random()*4)]}`,gate:`${String.fromCharCode(65+Math.floor(Math.random()*5))}${Math.floor(Math.random()*30)+1}`,distanceKm:km,startedAt:now,segmentStartedAt:now,elapsedMs:0,endAt:now+minutes*60000,remainingMs:minutes*60000,paused:false};state.active=active;state.lastLanding=null;persist();if(state.settings.wake)requestWakeLock();startTicker();goPage('flight');showToast('登机成功，专注航班已起飞！')}
+  $('#startFlight').addEventListener('click',newFlight);
+  function remaining(active){return active.paused?active.remainingMs:Math.max(0,active.endAt-Date.now())}
+  function progress(active){const total=active.durationMin*60000;return Math.max(0,Math.min(1,1-remaining(active)/total))}
+  function updateFlightClock(){const a=state.active;if(!a)return;const rem=remaining(a);const timer=$('#liveTimer');if(timer)timer.textContent=timeText(rem);const bar=$('#liveProgress');if(bar)bar.style.width=`${progress(a)*100}%`;const pct=$('#progressPct');if(pct)pct.textContent=`${Math.floor(progress(a)*100)}%`;const dist=$('#distanceLeft');if(dist)dist.textContent=`约 ${fmt(Math.max(0,a.distanceKm*(1-progress(a))))} km 剩余`;if(!a.paused&&rem<=0)completeFlight()}
+  function startTicker(){clearInterval(timerInterval);if(state.active)timerInterval=setInterval(updateFlightClock,500)}
+  function stopTicker(){clearInterval(timerInterval);timerInterval=null;releaseWakeLock()}
+  function renderFlight(){const root=$('#flightContent'),a=state.active;if(!a){const last=state.lastLanding;root.innerHTML=`<div class="card empty-state"><div class="empty-icon">${last?'🛬':'✈️'}</div><h2>${last?'上一趟航班已安全落地':'当前没有正在飞行的航班'}</h2><p>${last?`上次完成了 ${last.durationMin} 分钟专注，从 ${airport(last.origin).city} 飞抵 ${airport(last.dest).city}。下一趟航班已经准备好。`:'回到「预订航班」，选择专注时长和航线，登机后这里会显示实时飞行状态。'}</p><button class="main-cta" style="max-width:230px" id="bookFromEmpty">${last?'预订下一趟航班':'去预订航班'}　✈</button></div>`;$('#bookFromEmpty').addEventListener('click',()=>goPage('home'));return}
+    const o=airport(a.origin),d=airport(a.dest),p=progress(a),r=remaining(a);root.innerHTML=`<div class="card flight-panel"><div class="flight-hero"><div class="flight-hero-top"><span class="flight-no">${a.flightNo} · YUNHANG AIR</span><span class="flight-state">${a.paused?'已暂停':'● 正在巡航'}</span></div><div class="flight-route"><div class="route-end"><strong>${o.code}</strong><span>${o.city} · ${o.country}</span></div><div class="route-middle"><div></div>${a.durationMin} MIN FOCUS</div><div class="route-end"><strong>${d.code}</strong><span>${d.city} · ${d.country}</span></div></div><div class="small-muted">${o.name} → ${d.name}</div></div><div class="map-wrap">${mapMarkup(a.origin,a.dest,p)}</div><div class="timer-wrap"><div class="timer-caption">${a.paused?'FLIGHT PAUSED':'TIME TO LAND'}</div><div class="timer" id="liveTimer">${timeText(r)}</div><div class="progress-track"><div class="progress-bar" id="liveProgress" style="width:${p*100}%"></div></div><div class="progress-label"><span>起飞 ${dateText(a.startedAt)}</span><span id="progressPct">${Math.floor(p*100)}%</span><span>抵达预计 ${new Date(a.endAt||Date.now()+r).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})}</span></div></div><div class="progress-label" style="margin:10px 5px 0"><span>${a.seat} · 座位 ${a.seatNo} · 登机口 ${a.gate}</span><span id="distanceLeft">约 ${fmt(a.distanceKm*(1-p))} km 剩余</span></div><div class="flight-actions">${a.paused?'<button class="action-btn primary" id="resumeFlight">继续飞行 ▶</button>':'<button class="action-btn primary" id="pauseFlight">暂停计时 Ⅱ</button>'}<button class="action-btn danger" id="abandonFlight">结束航班</button></div></div><div class="pass-card"><div class="pass-head"><b>YUNHANG AIR · BOARDING PASS</b><span>电子登机牌 / 模拟航班</span></div><div class="pass-route"><div><strong>${o.code}</strong><small>${o.city}</small></div><div class="plane">✈ ━━━━━━━ ✈</div><div style="text-align:right"><strong>${d.code}</strong><small>${d.city}</small></div></div><div class="pass-details"><div><span>FLIGHT</span><b>${a.flightNo}</b></div><div><span>SEAT</span><b>${a.seatNo}</b></div><div><span>GATE</span><b>${a.gate}</b></div><div><span>CABIN</span><b>${a.seat}</b></div><div><span>DURATION</span><b>${a.durationMin} MIN</b></div><div><span>DISTANCE</span><b>${fmt(a.distanceKm)} KM</b></div></div></div>`;
+    $('#pauseFlight')?.addEventListener('click',pauseFlight);$('#resumeFlight')?.addEventListener('click',resumeFlight);$('#abandonFlight')?.addEventListener('click',()=>showModal('结束这趟航班？','提前结束不会计入完成记录，也不会获得里程。','结束航班',abandonFlight));updateFlightClock();}
+  function pauseFlight(){const a=state.active;if(!a||a.paused)return;const now=Date.now();a.elapsedMs+=now-a.segmentStartedAt;a.remainingMs=Math.max(0,a.endAt-now);a.paused=true;a.endAt=null;persist();stopTicker();renderFlight();showToast('航班已暂停')}
+  function resumeFlight(){const a=state.active;if(!a||!a.paused)return;const now=Date.now();a.paused=false;a.segmentStartedAt=now;a.endAt=now+a.remainingMs;persist();if(state.settings.wake)requestWakeLock();startTicker();renderFlight();showToast('继续飞行，保持专注')}
+  function abandonFlight(){state.active=null;persist();stopTicker();renderFlight();showToast('航班已结束，未计入记录')}
+  function playLandingSound(){if(!state.settings.sound)return;try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;const ctx=new Ctx();[660,880].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.value=freq;osc.type='sine';gain.gain.setValueAtTime(.0001,ctx.currentTime+i*.18);gain.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+i*.18+.03);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.18+.42);osc.connect(gain).connect(ctx.destination);osc.start(ctx.currentTime+i*.18);osc.stop(ctx.currentTime+i*.18+.45)})}catch(e){}}
+  function notifyLanding(session){if(!state.settings.notify||Notification.permission!=='granted')return;try{if('serviceWorker'in navigator&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(reg=>reg.showNotification('云航 · 安全落地 🛬',{body:`完成 ${session.durationMin} 分钟专注，${airport(session.origin).city} → ${airport(session.dest).city}`,icon:'icon-192.png',badge:'icon-192.png',tag:'yunhang-landing'}))}else new Notification('云航 · 安全落地 🛬',{body:`完成 ${session.durationMin} 分钟专注`})}catch(e){}}
+  function completeFlight(){const a=state.active;if(!a)return;const now=Date.now();const session={...a,completedAt:now,minutes:a.durationMin,miles:milesFor(a.distanceKm),status:'landed'};state.sessions.unshift(session);state.lastLanding=session;state.active=null;persist();stopTicker();playLandingSound();notifyLanding(session);renderFlight();renderHomeStats();showToast(`安全落地！获得 ${fmt(session.miles)} 飞行里程`)}
+  function requestWakeLock(){if(!('wakeLock'in navigator))return;navigator.wakeLock.request('screen').then(lock=>{wakeLock=lock;lock.addEventListener('release',()=>{wakeLock=null})}).catch(()=>{})}
+  function releaseWakeLock(){if(wakeLock){wakeLock.release().catch(()=>{});wakeLock=null}}
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(state.active&&!state.active.paused){if(state.settings.wake)requestWakeLock();updateFlightClock();if(state.active)startTicker()}}else{releaseWakeLock()}});
+  function renderFavorites(){const root=$('#favoriteList');if(!state.favorites.length){root.innerHTML='<span class="small-muted">暂时没有收藏，点航线旁的 ♡ 收藏。</span>';return}root.innerHTML=state.favorites.map((f,i)=>{const a=airport(f.origin),b=airport(f.dest);return `<div class="favorite-chip"><button data-fav="${i}" title="删除收藏">♥</button><span data-select-fav="${i}">${a.code} → ${b.code}</span></div>`}).join('');$$('[data-select-fav]').forEach(el=>el.addEventListener('click',()=>{const f=state.favorites[Number(el.dataset.selectFav)];$('#originSelect').value=f.origin;$('#destSelect').value=f.dest;updatePreview();showToast('已选择收藏航线')}));$$('[data-fav]').forEach(el=>el.addEventListener('click',()=>{state.favorites.splice(Number(el.dataset.fav),1);persist();renderFavorites()}))}
+  function renderHomeStats(){const today=new Date().toDateString();const todays=state.sessions.filter(s=>new Date(s.completedAt).toDateString()===today);$('#todayMinutes').innerHTML=`${fmt(todays.reduce((n,s)=>n+s.durationMin,0))}<span style="font-size:11px"> 分钟</span>`;$('#totalFlights').textContent=fmt(state.sessions.length);$('#totalMiles').textContent=fmt(state.sessions.reduce((n,s)=>n+s.miles,0));renderFavorites()}
+  function getStreak(){const dates=new Set(state.sessions.map(s=>new Date(s.completedAt).toDateString()));let n=0,d=new Date();if(!dates.has(d.toDateString()))d.setDate(d.getDate()-1);while(dates.has(d.toDateString())){n++;d.setDate(d.getDate()-1)}return n}
+  function renderHistory(){const sessions=state.sessions;const mins=sessions.reduce((n,s)=>n+s.durationMin,0);$('#historySessions').textContent=fmt(sessions.length);$('#historyHours').textContent=`${(mins/60).toFixed(mins%60?1:0)}h`;$('#historyStreak').textContent=getStreak();$('#historyCount').textContent=`${sessions.length} 条记录`;
+    const chart=$('#weekChart'),days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const sum=sessions.filter(s=>new Date(s.completedAt).toDateString()===d.toDateString()).reduce((n,s)=>n+s.durationMin,0);days.push({label:['日','一','二','三','四','五','六'][d.getDay()],sum})}const max=Math.max(30,...days.map(x=>x.sum));chart.innerHTML=days.map(x=>`<div class="day-col"><div class="bar-bg"><div class="bar-fill" style="height:${x.sum/max*100}%"></div></div><span>${x.label}</span><span style="color:#8eb0bd">${x.sum||''}</span></div>`).join('');
+    const list=$('#historyList');if(!sessions.length){list.innerHTML='<div class="empty-state" style="padding:27px 10px"><div class="empty-icon" style="font-size:30px">🧾</div><h2 style="font-size:15px">还没有飞行记录</h2><p style="margin-top:7px">完成第一趟专注航班后，记录会出现在这里。</p></div>';return}list.innerHTML=sessions.slice(0,50).map(s=>`<div class="history-item"><div class="history-icon">✈</div><div class="history-main"><strong>${airport(s.origin).code} → ${airport(s.dest).code} · ${s.flightNo}</strong><span>${dateText(s.completedAt)} · ${s.seat} · ${fmt(s.miles)} miles</span></div><div class="history-time"><strong>${s.durationMin} 分钟</strong><span>已落地</span></div></div>`).join('')}
+  function toggleFavorite(){const f={origin:$('#originSelect').value,dest:$('#destSelect').value};if(f.origin===f.dest){showToast('请选择不同的机场');return}const idx=state.favorites.findIndex(x=>x.origin===f.origin&&x.dest===f.dest);if(idx>=0){state.favorites.splice(idx,1);showToast('已取消收藏')}else{state.favorites.unshift(f);showToast('航线已收藏')}persist();renderFavorites()}
+  // Add a small favorite control without cluttering the route form.
+  const favBtn=document.createElement('button');favBtn.className='secondary-btn';favBtn.textContent='♡ 收藏当前航线';favBtn.style.marginTop='10px';favBtn.style.width='100%';favBtn.addEventListener('click',toggleFavorite);$('.booking-card .route-line').insertAdjacentElement('afterend',favBtn);
+  function renderSettings(){$('#soundToggle').checked=!!state.settings.sound;$('#notifyToggle').checked=!!state.settings.notify;$('#wakeToggle').checked=!!state.settings.wake}
+  $('#soundToggle').addEventListener('change',e=>{state.settings.sound=e.target.checked;persist()});$('#wakeToggle').addEventListener('change',e=>{state.settings.wake=e.target.checked;persist();if(!e.target.checked)releaseWakeLock();else if(state.active&&!state.active.paused)requestWakeLock()});$('#notifyToggle').addEventListener('change',async e=>{if(e.target.checked){if(!('Notification'in window)){e.target.checked=false;showToast('当前浏览器不支持通知');return}const p=await Notification.requestPermission();if(p!=='granted'){e.target.checked=false;showToast('没有获得通知权限');return}}state.settings.notify=e.target.checked;persist()});
+  $('#quickSound').addEventListener('click',()=>{state.settings.sound=!state.settings.sound;persist();renderSettings();showToast(state.settings.sound?'提示音已开启':'提示音已关闭')});
+  $('#exportData').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({app:'云航专注飞机',version:'1.0.0',exportedAt:new Date().toISOString(),data:state},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`云航飞行记录-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url);showToast('备份文件已导出')});
+  $('#clearData').addEventListener('click',()=>showModal('清空全部数据？','此操作会删除所有本机飞行记录、收藏和进行中的计时，且无法恢复。建议先导出备份。','确认清空',()=>{state=structuredClone(defaultState);persist();stopTicker();renderHomeStats();renderHistory();renderFlight();renderSettings();showToast('本机数据已清空')}));
+  // PWA installation support.
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('#installBtn').style.display='inline-block'});
+  $('#installBtn').addEventListener('click',async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('#installBtn').style.display='none'}else showToast('请打开浏览器菜单，选择「添加到主屏幕」')});
+  window.addEventListener('appinstalled',()=>{showToast('云航已安装到桌面');$('#installBtn').style.display='none'});
+  if('serviceWorker'in navigator && (location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  $('#todayLabel').textContent=new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'short'});
+  initAirportSelects();updatePreview();renderHomeStats();renderHistory();renderFlight();renderSettings();if(state.active){startTicker();if(state.active.paused)stopTicker();else if(state.settings.wake)requestWakeLock()}
+})();
+</script>
+</body>
+</html>
